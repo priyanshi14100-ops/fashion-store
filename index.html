@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>STYLEHUB — Fashion Store</title>
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ============================================
+       CART OVERLAY & SIDEBAR
+  ============================================ -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Bag</h2>
+      <button class="close-cart" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items-list" id="cartItems">
+      <p class="empty-msg">Your bag is empty.</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotalAmt">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       ANNOUNCEMENT BAR
+  ============================================ -->
+  <div class="announcement">
+    Free shipping on orders above ₹999 &nbsp;·&nbsp; <span>Use code STYLE20 for 20% off</span>
+  </div>
+
+  <!-- ============================================
+       HEADER
+  ============================================ -->
+  <header>
+    <div class="logo">STYLEHUB</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Shop</a>
+      <a href="#products">New In</a>
+      <a href="#newsletter">Contact</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">
+      Bag &nbsp;(<span id="cartCount">0</span>)
+    </button>
+  </header>
+
+  <!-- ============================================
+       HERO
+  ============================================ -->
+  <section class="hero" id="home">
+    <p class="hero-tag">New Collection — 2026</p>
+    <h1>Dress with <em>intention</em>.<br>Live with style.</h1>
+    <p>Minimal fashion for modern living — curated pieces for every occasion.</p>
+    <div class="hero-btns">
+      <button class="btn-dark" onclick="scrollTo('products')">Shop Now</button>
+      <button class="btn-outline" onclick="filterProducts('sale', null)">View Sale</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       CATEGORIES
+  ============================================ -->
+  <div class="sec-head" id="categories">
+    <span class="label">Browse</span>
+    <h2>Shop by Category</h2>
+  </div>
+
+  <div class="categories">
+    <div class="cat-card" onclick="filterProducts('women', null)">
+      <div class="icon">👗</div>
+      <div class="name">Women</div>
+      <div class="count">240 pieces</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('men', null)">
+      <div class="icon">👔</div>
+      <div class="name">Men</div>
+      <div class="count">185 pieces</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('accessories', null)">
+      <div class="icon">👜</div>
+      <div class="name">Accessories</div>
+      <div class="count">94 pieces</div>
+    </div>
+    <div class="cat-card" onclick="filterProducts('all', null)">
+      <div class="icon">🛍️</div>
+      <div class="name">All Items</div>
+      <div class="count">519 pieces</div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       PRODUCTS
+  ============================================ -->
+  <div class="sec-head" id="products">
+    <span class="label">Curated for you</span>
+    <h2>Featured Pieces</h2>
+  </div>
+
+  <div class="filter-bar">
+    <button class="active" onclick="filterProducts('all', this)">All</button>
+    <button onclick="filterProducts('new', this)">New In</button>
+    <button onclick="filterProducts('sale', this)">Sale</button>
+    <button onclick="filterProducts('trending', this)">Trending</button>
+  </div>
+
+  <div class="products-section">
+    <div class="products-grid" id="productsGrid">
+
+      <!-- Product 1 -->
+      <div class="product-card" data-cat="women" data-type="new">
+        <div class="product-image" style="background-color: #F5EAE5;">
+          <span class="badge badge-new">New</span>
+          👗
+        </div>
+        <div class="product-info">
+          <h3>Floral Midi Dress</h3>
+          <p class="cat-tag">Women · Casual</p>
+          <div class="price-row"><span class="price">₹1,299</span></div>
+          <button class="add-to-cart" onclick="addToCart('Floral Midi Dress', 1299)">Add to Bag</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-cat="men" data-type="trending">
+        <div class="product-image" style="background-color: #E8EEF5;">
+          <span class="badge badge-trend">Trending</span>
+          👔
+        </div>
+        <div class="product-info">
+          <h3>Slim Fit Shirt</h3>
+          <p class="cat-tag">Men · Formal</p>
+          <div class="price-row"><span class="price">₹899</span></div>
+          <button class="add-to-cart" onclick="addToCart('Slim Fit Shirt', 899)">Add to Bag</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-cat="women" data-type="sale">
+        <div class="product-image" style="background-color: #EBF0EB;">
+          <span class="badge badge-sale">Sale</span>
+          🧥
+        </div>
+        <div class="product-info">
+          <h3>Winter Jacket</h3>
+          <p class="cat-tag">Women · Outerwear</p>
+          <div class="price-row">
+            <span class="old-price">₹3,500</span>
+            <span class="price sale-price">₹2,199</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('Winter Jacket', 2199)">Add to Bag</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-cat="accessories" data-type="new">
+        <div class="product-image" style="background-color: #F5F0E8;">
+          <span class="badge badge-new">New</span>
+          👜
+        </div>
+        <div class="product-info">
+          <h3>Leather Handbag</h3>
+          <p class="cat-tag">Accessories</p>
+          <div class="price-row"><span class="price">₹2,499</span></div>
+          <button class="add-to-cart" onclick="addToCart('Leather Handbag', 2499)">Add to Bag</button>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card" data-cat="men" data-type="sale">
+        <div class="product-image" style="background-color: #EBEBEB;">
+          <span class="badge badge-sale">Sale</span>
+          👖
+        </div>
+        <div class="product-info">
+          <h3>Denim Jeans</h3>
+          <p class="cat-tag">Men · Casual</p>
+          <div class="price-row">
+            <span class="old-price">₹2,000</span>
+            <span class="price sale-price">₹1,299</span>
+          </div>
+          <button class="add-to-cart" onclick="addToCart('Denim Jeans', 1299)">Add to Bag</button>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card" data-cat="accessories" data-type="trending">
+        <div class="product-image" style="background-color: #F5EAEA;">
+          <span class="badge badge-trend">Trending</span>
+          🕶️
+        </div>
+        <div class="product-info">
+          <h3>Sunglasses</h3>
+          <p class="cat-tag">Accessories</p>
+          <div class="price-row"><span class="price">₹599</span></div>
+          <button class="add-to-cart" onclick="addToCart('Sunglasses', 599)">Add to Bag</button>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card" data-cat="women" data-type="trending">
+        <div class="product-image" style="background-color: #EEE8F5;">
+          <span class="badge badge-trend">Trending</span>
+          👠
+        </div>
+        <div class="product-info">
+          <h3>Heeled Sandals</h3>
+          <p class="cat-tag">Women · Footwear</p>
+          <div class="price-row"><span class="price">₹1,799</span></div>
+          <button class="add-to-cart" onclick="addToCart('Heeled Sandals', 1799)">Add to Bag</button>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card" data-cat="men" data-type="new">
+        <div class="product-image" style="background-color: #E8F0E8;">
+          <span class="badge badge-new">New</span>
+          🧢
+        </div>
+        <div class="product-info">
+          <h3>Casual Cap</h3>
+          <p class="cat-tag">Men · Accessories</p>
+          <div class="price-row"><span class="price">₹399</span></div>
+          <button class="add-to-cart" onclick="addToCart('Casual Cap', 399)">Add to Bag</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================
+       OFFER BANNER
+  ============================================ -->
+  <div class="offer-banner">
+    <div class="left">
+      <h2>Up to <em>50% off</em> this weekend</h2>
+      <p>Selected styles marked down. Limited stock available.</p>
+    </div>
+    <button class="btn-accent" onclick="filterProducts('sale', null)">Shop the Sale</button>
+  </div>
+
+  <!-- ============================================
+       NEWSLETTER
+  ============================================ -->
+  <div class="newsletter" id="newsletter">
+    <span class="label">Stay in the loop</span>
+    <h2>Join the Inner Circle</h2>
+    <p>New arrivals, exclusive offers and style notes — straight to your inbox.</p>
+    <div class="nl-form">
+      <input type="email" id="emailInput" placeholder="your@email.com" />
+      <button onclick="subscribe()">Subscribe</button>
+    </div>
+    <p id="nl-message"></p>
+  </div>
+
+  <!-- ============================================
+       FOOTER
+  ============================================ -->
+  <footer>
+    <div class="footer-brand">
+      <div class="logo-f">STYLEHUB</div>
+      <p>Minimal fashion for modern living. Thoughtfully curated, sustainably made.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">hello@stylehub.in</a></li>
+        <li><a href="#">+91 98765 43210</a></li>
+        <li><a href="#">Ludhiana, Punjab</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">
+    © 2026 StyleHub · All rights reserved · Web Design Mini Project — HTML, CSS & JavaScript
+  </div>
+
+  <!-- Toast -->
+  <div id="toast">Item added to bag</div>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
